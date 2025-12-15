@@ -1,0 +1,613 @@
+/* App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  background: #000;
+}
+
+.App {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Fondo con gradiente y partículas */
+.fondo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    #0c0c2e 0%, 
+    #1a1a3e 25%, 
+    #2d1b3e 50%, 
+    #3d1c3e 75%, 
+    #4c1d3e 100%);
+  z-index: 0;
+}
+
+.particulas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.particula {
+  position: absolute;
+  border-radius: 50%;
+  animation: flotar 15s infinite linear;
+  filter: blur(1px);
+}
+
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+    opacity: 0.6;
+  }
+}
+
+/* Contenedor de flores */
+.flores-contenedor {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Flor grande central */
+.flor-grande {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.petalos-grandes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: rotar 60s infinite linear;
+}
+
+.petalo-grande {
+  position: absolute;
+  width: 40%;
+  height: 60%;
+  left: 30%;
+  top: 10%;
+  background: linear-gradient(45deg, 
+    rgba(255, 105, 180, 0.9) 0%, 
+    rgba(255, 182, 193, 0.9) 50%, 
+    rgba(255, 255, 255, 0.9) 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: center 80%;
+  filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5));
+  animation: brillo-petalo 3s infinite alternate;
+}
+
+@keyframes brillo-petalo {
+  0% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5));
+  }
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+  }
+}
+
+.centro-dorado {
+  position: absolute;
+  width: 35%;
+  height: 35%;
+  background: radial-gradient(circle at 30% 30%, 
+    #FFD700 0%, 
+    #FFA500 50%, 
+    #FF8C00 100%);
+  border-radius: 50%;
+  top: 32.5%;
+  left: 32.5%;
+  z-index: 3;
+  box-shadow: 
+    0 0 40px rgba(255, 215, 0, 0.8),
+    inset 0 0 20px rgba(255, 140, 0, 0.5);
+  animation: pulsar 4s infinite alternate;
+}
+
+@keyframes pulsar {
+  0% {
+    transform: scale(1);
+    box-shadow: 
+      0 0 40px rgba(255, 215, 0, 0.8),
+      inset 0 0 20px rgba(255, 140, 0, 0.5);
+  }
+  100% {
+    transform: scale(1.05);
+    box-shadow: 
+      0 0 60px rgba(255, 215, 0, 1),
+      inset 0 0 30px rgba(255, 140, 0, 0.7);
+  }
+}
+
+.centro-detalle {
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle at 40% 40%, 
+    rgba(255, 255, 255, 0.3) 0%, 
+    transparent 70%);
+  border-radius: 50%;
+  top: 20%;
+  left: 20%;
+}
+
+.brillo-flor {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle at center, 
+    rgba(255, 215, 0, 0.1) 0%, 
+    transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: brillo 5s infinite alternate;
+}
+
+@keyframes brillo {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Flor mediana rosada */
+.flor-mediana {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+}
+
+.flor-2 {
+  top: 20%;
+  left: 15%;
+  animation: flotar-suave 8s infinite ease-in-out;
+}
+
+.petalos-rosados {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: rotar-inverso 40s infinite linear;
+}
+
+.petalo-rosado {
+  position: absolute;
+  width: 35%;
+  height: 50%;
+  left: 32.5%;
+  top: 20%;
+  background: linear-gradient(45deg, 
+    rgba(255, 20, 147, 0.9) 0%, 
+    rgba(255, 105, 180, 0.9) 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: center 80%;
+  filter: drop-shadow(0 0 8px rgba(255, 20, 147, 0.4));
+  animation: latido-petalo 2.5s infinite alternate;
+}
+
+.centro-rosado {
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  background: radial-gradient(circle at 30% 30%, 
+    #FF69B4 0%, 
+    #FF1493 100%);
+  border-radius: 50%;
+  top: 37.5%;
+  left: 37.5%;
+  z-index: 2;
+  box-shadow: 0 0 25px rgba(255, 20, 147, 0.6);
+}
+
+/* Flor mediana azul */
+.flor-3 {
+  top: 65%;
+  right: 10%;
+  animation: flotar-suave 10s infinite ease-in-out;
+  animation-delay: 1s;
+}
+
+.petalos-azules {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: rotar 35s infinite linear;
+}
+
+.petalo-azul {
+  position: absolute;
+  width: 32%;
+  height: 45%;
+  left: 34%;
+  top: 22.5%;
+  background: linear-gradient(45deg, 
+    rgba(135, 206, 235, 0.9) 0%, 
+    rgba(70, 130, 180, 0.9) 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: center 80%;
+  filter: drop-shadow(0 0 8px rgba(135, 206, 235, 0.4));
+  animation: latido-petalo 3s infinite alternate;
+}
+
+.centro-azul {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  background: radial-gradient(circle at 30% 30%, 
+    #87CEEB 0%, 
+    #4682B4 100%);
+  border-radius: 50%;
+  top: 39%;
+  left: 39%;
+  z-index: 2;
+  box-shadow: 0 0 25px rgba(135, 206, 235, 0.6);
+}
+
+@keyframes flotar-suave {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes rotar {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotar-inverso {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes latido-petalo {
+  0% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.3));
+  }
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(255, 105, 180, 0.6));
+  }
+}
+
+/* Flores pequeñas */
+.flor-pequena {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+}
+
+.flor-4 {
+  top: 15%;
+  right: 20%;
+  animation: flotar-suave 7s infinite ease-in-out;
+  animation-delay: 2s;
+}
+
+.petalos-morados {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: rotar 25s infinite linear;
+}
+
+.petalo-morado {
+  position: absolute;
+  width: 30%;
+  height: 40%;
+  left: 35%;
+  top: 25%;
+  background: linear-gradient(45deg, 
+    rgba(147, 112, 219, 0.9) 0%, 
+    rgba(138, 43, 226, 0.9) 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: center 80%;
+  filter: drop-shadow(0 0 6px rgba(147, 112, 219, 0.4));
+}
+
+.centro-morado {
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  background: radial-gradient(circle at 30% 30%, 
+    #9370DB 0%, 
+    #8A2BE2 100%);
+  border-radius: 50%;
+  top: 40%;
+  left: 40%;
+  z-index: 2;
+  box-shadow: 0 0 15px rgba(147, 112, 219, 0.6);
+}
+
+.flor-5 {
+  bottom: 20%;
+  left: 10%;
+  animation: flotar-suave 9s infinite ease-in-out;
+  animation-delay: 3s;
+}
+
+.petalos-amarillos {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: rotar-inverso 30s infinite linear;
+}
+
+.petalo-amarillo {
+  position: absolute;
+  width: 28%;
+  height: 38%;
+  left: 36%;
+  top: 26%;
+  background: linear-gradient(45deg, 
+    rgba(255, 215, 0, 0.9) 0%, 
+    rgba(255, 165, 0, 0.9) 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: center 80%;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4));
+}
+
+.centro-amarillo {
+  position: absolute;
+  width: 18%;
+  height: 18%;
+  background: radial-gradient(circle at 30% 30%, 
+    #FFD700 0%, 
+    #FFA500 100%);
+  border-radius: 50%;
+  top: 41%;
+  left: 41%;
+  z-index: 2;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+/* Flores flotantes pequeñas */
+.flor-flotante {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  animation: flotar-lento 20s infinite linear;
+}
+
+.flor-flotante-interior {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, 
+    rgba(255, 255, 255, 0.2) 0%, 
+    transparent 70%);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+/* Líneas decorativas */
+.linea-decorativa {
+  position: absolute;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 100%);
+  height: 1px;
+  animation: brillo-linea 6s infinite alternate;
+}
+
+.linea-1 {
+  width: 100%;
+  top: 30%;
+  left: 0;
+  animation-delay: 0s;
+}
+
+.linea-2 {
+  width: 80%;
+  top: 60%;
+  left: 10%;
+  animation-delay: 2s;
+}
+
+.linea-3 {
+  width: 90%;
+  top: 80%;
+  left: 5%;
+  animation-delay: 4s;
+}
+
+@keyframes brillo-linea {
+  0% {
+    opacity: 0.1;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+  }
+  100% {
+    opacity: 0.3;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes flotar-lento {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(50px, -30px) rotate(90deg);
+  }
+  50% {
+    transform: translate(0, -60px) rotate(180deg);
+  }
+  75% {
+    transform: translate(-50px, -30px) rotate(270deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+/* Título */
+.titulo-contenedor {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 3;
+}
+
+.titulo-principal {
+  font-size: 3.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 
+    0 0 20px rgba(255, 105, 180, 0.8),
+    0 0 40px rgba(255, 105, 180, 0.5);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  font-weight: 300;
+  animation: brillo-texto 4s infinite alternate;
+}
+
+.subtitulo {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 2px;
+  font-style: italic;
+}
+
+@keyframes brillo-texto {
+  0% {
+    opacity: 0.7;
+    text-shadow: 
+      0 0 20px rgba(255, 105, 180, 0.8),
+      0 0 40px rgba(255, 105, 180, 0.5);
+  }
+  100% {
+    opacity: 1;
+    text-shadow: 
+      0 0 30px rgba(255, 105, 180, 1),
+      0 0 60px rgba(255, 105, 180, 0.7),
+      0 0 80px rgba(255, 105, 180, 0.4);
+  }
+}
+
+/* Efectos de brillo adicionales */
+.flor-grande::after,
+.flor-mediana::after {
+  content: '';
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle at center, 
+    transparent 30%, 
+    rgba(255, 255, 255, 0.05) 70%, 
+    transparent 100%);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Ajustes para pantallas más pequeñas */
+@media (max-width: 768px) {
+  .flor-grande {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .flor-mediana {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .flor-pequena {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .flor-2 {
+    top: 10%;
+    left: 5%;
+  }
+  
+  .flor-3 {
+    top: 70%;
+    right: 5%;
+  }
+  
+  .flor-4 {
+    top: 10%;
+    right: 5%;
+  }
+  
+  .flor-5 {
+    bottom: 10%;
+    left: 5%;
+  }
+  
+  .titulo-principal {
+    font-size: 2rem;
+  }
+  
+  .subtitulo {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .flor-grande {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .flor-mediana {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .flor-pequena {
+    width: 80px;
+    height: 80px;
+  }
+}
